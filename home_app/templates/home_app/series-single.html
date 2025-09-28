@@ -1,0 +1,398 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load custom_filters %}
+{% block body %}
+    {% load cache %}
+    {% cache 300 movie_list %}
+
+        <!--=================================
+        Search -->
+
+        <!--=================================
+        Web Series Details -->
+        <section class="single-movie-details space-pb bg-holder bg-overlay-dark-99 overflow-hidden"
+                 style="background-image: url(
+                         {% if series.cover_image %}{{ series.cover_image.url }}{% else %}{% static 'images/bg/03.jpg' %}{% endif %});">
+            <div class="container position-relative">
+                <div class="row">
+                    <div class="col-12 ">
+                        <div class="movie-details-bg bg-overlay-dark-4" style="background-image: url(
+                                {% if series.cover_image %}{{ series.cover_image.url }}{% else %}{% static 'images/bg/03.jpg' %}{% endif %});">
+                            <div class="row position-relative">
+                                <div class="col-xxl-6 col-xl-7 col-lg-6 col-md-8 col-sm-12 order-md-1 order-2">
+                                    <div class="movie-details">
+                                        <div class="movie-info">
+                                            <h2 class="title">{{ series.title }}</h2>
+                                            <div class="movies-language">زبان: <a href="#">{{ series.language }}</a>
+                                            </div>
+                                            <div class="movies-genre">ژانر: <a href="#">اکشن,</a><a href="#">درام</a>
+                                            </div>
+                                            <a class="views" href="#"><i class="far fa-eye"></i>{{ series.views }}</a>
+                                            <a class="rating" href="#"><i
+                                                    class="fa-solid fa-star"></i>{{ series.rating }}</a>
+                                            <div class="d-sm-flex">
+                                                <span class="year">{{ series.production_year }}</span>
+                                                <a class="time" href="#"><i
+                                                        class="far fa-clock me-2"></i> {{ series.duration }}دقیقه</a>
+                                                <span class="quality">کیفیت: <a href="#">{{ series.quality }}</a></span>
+                                            </div>
+                                            <div class="d-sm-flex my-2">
+                                                <a href="javascript:void(0)" class="add-icon me-3"> افزودن به لیست</a>
+                                                <div class="share-box">
+                                                    <a href="#"> <i class="fas fa-share-alt"></i> اشتراک</a>
+                                                    <ul class="list-unstyled share-box-social">
+                                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <p class="mb-4">{{ series.summary }}</p>
+                                            <a class="btn btn-primary popup-youtube"
+                                               href="{{ series.download_link }}"><i class="fa-solid fa-play"></i>پخش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-6 col-xl-5 col-lg-6  col-md-4 col-sm-12 align-self-center order-md-2 order-1">
+                                    <div class="video movie-video-btn mb-4 mb-md-0">
+                                        <a class="video-btn btn-animation popup-youtube"
+                                           href="{{ series.trailer_url }}"><i class="fa-solid fa-play"></i></a>
+                                        <h6>پخش تریلر</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4 mt-lg-5">
+                    <div class="col-md-12">
+                        <div class="movie-details-tabs tabs">
+
+                            <ul class="nav nav-tabs nav-pills mb-3" id="pills-tab-season" role="tablist">
+                                {% for season in seasons %}
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link {% if forloop.first %} active {% endif %}"
+                                                id="pills-season-{{ season }}-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-season-{{ season }}" type="button" role="tab"
+                                                aria-controls="pills-season-{{ season }}"
+                                                aria-selected={% if forloop.first %}true{% else %}false{% endif %}>فصل
+                                            {{ season }}</button>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+
+
+                            <div class="tab-content" id="pills-tabContent-season">
+
+                                {% for season in seasons %}
+                                    <div class="tab-pane fade {% if forloop.first %} show active {% endif %}"
+                                         id="pills-season-{{ season }}"
+                                         role="tabpanel" aria-labelledby="pills-season-{{ season }}-tab"
+                                         tabindex="0">
+                                        <div class="categories-slider center-right">
+                                            <div class="owl-carousel owl-nav-center center-right" data-nav-dots="false"
+                                                 data-nav-arrow="true"
+                                                 data-items="6"
+                                                 data-space="30" data-autoheight="true"
+                                                 data-autoplay="false"
+                                                 data-loop="false">
+                                                {% for episode in episodes %}
+                                                    {% if episode.season == season %}
+                                                        <div class="item center-right">
+                                                            <div class="episode-item center-right">
+                                                                <a href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"
+                                                                   class="popup-youtube tv-episode">
+                                                                    {% if episode.secondary_image %}
+                                                                        <img class="img-fluid"
+                                                                             src="{{ episode.secondary_image.url }}"
+                                                                             alt="secondary image">
+                                                                    {% else %}
+                                                                        <img class="img-fluid"
+                                                                             src="{% static 'images/movie/01.jpg' %}"
+                                                                             alt="default image">
+                                                                    {% endif %}
+                                                                    <div class="episode-info">
+                                                                        <span class="play-btn"><i
+                                                                                class="fa-solid fa-play"></i></span>
+                                                                        <h6 class="title">ف{{ episode.season }}
+                                                                            ق{{ episode.episode }}</h6>
+                                                                        <span class="date">{{ episode.release_date }}</span>
+                                                                    </div>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    {% endif %}
+                                                {% endfor %}
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="movie-details-tabs tabs">
+                                <ul class="nav nav-tabs nav-pills mb-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="pills-description-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-description" type="button" role="tab"
+                                                aria-controls="pills-description" aria-selected="true">درباره فیلم
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-reviews-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-reviews" type="button" role="tab"
+                                                aria-controls="pills-reviews" aria-selected="false">نظرات
+                                            ({{ series.comments.count }})
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active" id="pills-description" role="tabpanel"
+                                         aria-labelledby="pills-description-tab" tabindex="0">
+
+                                        <p class="mb-0">{{ random_description }}</p>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="pills-reviews" role="tabpanel"
+                                         aria-labelledby="pills-reviews-tab" tabindex="0">
+                                        <div class="row">
+                                            <div class="col-12">
+
+                                                {% if comments %}
+                                                    {% for comment in comments %}
+                                                        <h4 class="mb-4">{{ series.comments.count }} نظر
+                                                            برای {{ series.title }}</h4>
+                                                        <div class="commentlist">
+                                                        <div class="comment-author">
+                                                            <img class="img-fluid"
+                                                                 src="{% static 'images/avatar/01.jpg' %}" alt="">
+                                                        </div>
+                                                        <div class="comment-content">
+                                                        <div class="reviews">
+                                                            <p class="meta">
+                                                                <strong>{{ comment.user.get_full_name|default:comment.user.email }}</strong>{{ comment.created_at|date:"Y/m/d H:i" }}
+                                                            </p>
+                                                            <div class="rating">
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star-half-alt"></i>
+                                                                <i class="far fa-star"></i>
+                                                            </div>
+                                                        </div>
+                                                        <p>{{ comment.content }}</p>
+                                                    {% endfor %}
+                                                {% else %}
+                                                    <p>هنوز نظری ثبت نشده است</p>
+                                                {% endif %}
+                                                </div>
+                                                </div>
+
+
+
+                                                <div class="mt-4 ">
+                                                    <h5>یک بررسی اضافه کنید</h5>
+                                                    <p>آدرس ایمیل شما منتشر نخواهد شد. فیلدهای الزامی مشخص شده اند*</p>
+                                                </div>
+
+                                                <form class="row mt-4 align-items-center" method="post"
+                                                      action="{% url 'series_detail' series.pk %}">
+                                                    {% csrf_token %}
+                                                    {{ form.non_field_errors }}
+                                                    <div class="mb-3 col-sm-6">
+                                                        <label class="form-label">نام*</label>
+                                                        <input type="text" name="name" class="form-control"
+                                                               placeholder=""
+                                                               required>{{ form.name.label_tag }} {{ form.name }}
+                                                        {{ form.name.errors }}
+                                                    </div>
+                                                    <div class="mb-3 col-sm-6">
+                                                        <label class="form-label">ایمیل</label>
+                                                        <input type="email" name="email" class="form-control"
+                                                               placeholder=""> {{ form.email.label_tag }} {{ form.email }}
+                                                        {{ form.email.errors }}
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <label class="form-label">نظر شما *</label>
+                                                        <div class="mb-3">
+                                                            <textarea class="form-control" name="content" rows="5"
+                                                                      required></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" value="yes"
+                                                                   name="save_info" id="flexCheckChecked02">
+                                                            <label class="form-check-label ps-2"
+                                                                   for="flexCheckChecked02">
+                                                                برای دفعه بعد که نظر می دهم نام، ایمیل و وب سایت من را
+                                                                در این مرورگر ذخیره کنید.
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="product-rating">
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="far fa-star"></i>
+                                                            <i class="far fa-star"></i>
+                                                        </div>
+                                                    </div>
+                                                    {{ form.content.label_tag }} {{ form.content }}
+                                                    {{ form.content.errors }}
+                                                    <div class="col-sm-12">
+                                                        <button type="submit" class="btn btn-primary mt-4">ارسال
+                                                        </button>
+                                                    </div>
+                                                </form>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+        <!--=================================
+        Web Series Details -->
+
+        <!--=================================
+        Recently Updated -->
+        <section class="bg-secondary space-ptb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">به تازگی به روز شده است</h2>
+                            <a href="web-series.html" class="btn-link">ویدیوهای بیشتر</a>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                             data-items="4" data-xl-items="4" data-lg-items="4" data-md-items="3" data-sm-items="2"
+                             data-xs-items="1" data-space="30" data-autoheight="true" data-autoplay="false"
+                             data-loop="false">
+
+                            {% for series in latest_movies %}
+                                <div class="item">
+                                    <div class="movies-categories">
+                                        <div class="movies-img">
+                                            {% if series.secondary_image %}
+                                                <img class="img-fluid"
+                                                     src="{{ series.secondary_image.url }}"
+                                                     alt="secondary image">
+                                            {% else %}
+                                                <img class="img-fluid"
+                                                     src="{% static 'images/movie/01.jpg' %}"
+                                                     alt="default image">
+                                            {% endif %}
+                                            <div class="info-top">
+                                                <div class="ms-auto" dir="ltr">
+                                                    <a class="views">{{ series.views }}</a>
+                                                    <a class="views" href="#"><i
+                                                            class="far fa-eye"></i></a>
+                                                    <a href="javascript:void(0)"
+                                                       class="like"></a>
+                                                </div>
+                                            </div>
+                                            <div class="movies-info">
+                                                <div class="content">
+                                                    <a class="time" href="#"><i
+                                                            class="far fa-clock me-2"></i>
+                                                        {{ series.duration }}دقیقه</a>
+                                                    <div class="info-content">
+                                                        <div class="movies-title">
+                                                            <a class="play-btn popup-youtube"
+                                                               href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                                    class="fa-solid fa-play"></i></a>
+                                                            <h5><a class="title mt-0"
+                                                                   href="{% url 'series_detail' series.pk %}">
+                                                                {{ series.title }}</a>
+                                                            </h5>
+                                                        </div>
+                                                        <div class="share-info">
+                                                            <a href="javascript:void(0)"
+                                                               class="add-icon"></a>
+                                                            <div class="share-box">
+                                                                <a href="#"> <i
+                                                                        class="fas fa-share-alt"></i>
+                                                                </a>
+                                                                <ul class="list-unstyled share-box-social">
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-facebook-f"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-twitter"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-linkedin"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-instagram"></i></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+
+        Recently Updated -->
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // بارگذاری اطلاعات ذخیره شده در localStorage
+                if (localStorage.getItem("commentName")) {
+                    document.getElementById('name').value = localStorage.getItem("commentName");
+                }
+                if (localStorage.getItem("commentEmail")) {
+                    document.getElementById('email').value = localStorage.getItem("commentEmail");
+                }
+                if (localStorage.getItem("commentWebsite")) {
+                    document.getElementById('website').value = localStorage.getItem("commentWebsite");
+                }
+
+                // کنترل تغییر checkbox ذخیره اطلاعات
+                document.getElementById('comment-form').addEventListener('submit', function () {
+                    if (document.getElementById('save-info').checked) {
+                        localStorage.setItem("commentName", document.getElementById('name').value);
+                        localStorage.setItem("commentEmail", document.getElementById('email').value);
+                        localStorage.setItem("commentWebsite", document.getElementById('website').value);
+                    } else {
+                        localStorage.removeItem("commentName");
+                        localStorage.removeItem("commentEmail");
+                        localStorage.removeItem("commentWebsite");
+                    }
+                });
+            });
+        </script>
+
+    {% endcache %}
+{% endblock body %}

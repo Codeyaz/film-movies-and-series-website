@@ -1,0 +1,605 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+    {% load cache %}
+    {% cache 300 movie_list %}
+        <!--=================================
+        Banner -->
+        <section class="tv-banner bg-secondary overflow-hidden">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <div class="owl-carousel owl-nav-center arrow-center" data-nav-dots="false"
+                             data-nav-arrow="true" data-items="1" data-xl-items="1" data-lg-items="1" data-md-items="1"
+                             data-sm-items="1" data-xs-items="1" data-space="24" data-autoheight="true">
+                            <!--بخش اول اسلاید بزرگ
+                            -->
+                            {% for movie in latest_movies %}
+                                <div class="item">
+                                    <div class="tv-slider"
+                                            {% if movie.cover_image %}
+                                         style="background-image: url({{ movie.cover_image.url }}); background-size: cover; background-repeat: no-repeat;"
+                                                >
+                                            {% else %}
+                                                style="background-image: url('{% static   'images/imdb-logo.png' %}');
+                                                background-size: cover; background-repeat: no-repeat;">
+                                            {% endif %}
+                                    <div class="single-banner-info">
+                                        <h1 class="title">{{ movie.title }}</h1>
+                                        <div class="imdb"><img class="img-fluid"
+                                                               src="{% static 'images/imdb-logo.png' %}"
+                                                               alt="#"><span><i
+                                                class="fa-solid fa-star"></i>{{ movie.rating }}</span></div>
+                                        <h2 class="show-title">{{ movie.movie_type }}</h2>
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div><a href="javascript:void(0)" class="add-icon">افزودن به لیست</a>
+                                            </div>
+                                            <a href="{{ movie.trailer_url }}"
+                                               class="btn btn-light play-btn popup-youtube mx-4"><i
+                                                    class="fa-solid fa-play"></i>پخش</a>
+                                            <div class="share-box">
+                                                <a href="#"> <i class="fas fa-share-alt"></i>اشتراک</a>
+                                                <ul class="list-unstyled share-box-social">
+                                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Banner -->
+
+        <!--=================================
+        Trending Movies -->
+        <section class="space-pt overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">نمایش تلویزیونی پرطرفدار</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in popular_movies %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+
+
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i>
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i></a>
+                                                                <h5>
+                                                                    <a class="title mt-0"
+                                                                       href="{% url 'series_detail' movie.pk %}"> {{ movie.title }}</a>
+                                                                </h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Trending Movies -->
+
+        <!--=================================
+        Blockbuster Movies -->
+        <section class="space-sm-ptb overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">فیلم های سینمایی ایرانی</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in iranian_movies %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i>:
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i></a>
+                                                                <h5>
+                                                                    <a class="title mt-0"
+                                                                       href="{% url 'series_detail' movie.pk %}"> {{ movie.title }}</a>
+
+                                                                </h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Blockbuster Movies -->
+
+        <!--=================================
+        Oscar Winners -->
+        <section class="space-sm-pb overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">سریال های ایرانی</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in iranian_series %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i> :
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i>
+                                                                </a>
+                                                                <h5>
+                                                                    <a class="title mt-0"
+                                                                       href="{% url 'series_detail' movie.pk %}"> {{ movie.title }}</a>
+                                                                </h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Oscar Winners -->
+        <!--=================================
+        Oscar Winners -->
+        <section class="space-sm-pb overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">کارتون</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in cartoons %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i> :
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i></a>
+                                                                <h5><a class="title mt-0" href="tv-show-single.html">
+                                                                    {{ movie.title }}</a></h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Oscar Winners -->
+        <!--=================================
+        Popular Horror Movies -->
+        <section class="space-pb overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">سینمایی -خارجی</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in foreign_film %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i> :
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i></a>
+                                                                <h5><a class="title mt-0" href="tv-show-single.html">
+                                                                    {{ movie.title }}</a></h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Popular Horror Movies -->
+
+        <!--=================================
+turk Horror Movies -->
+        <section class="space-pb overflow-hidden">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">سریال خارجی</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="6" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="3" data-space="30" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in foreign_series %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+
+                                                {% if movie.secondary_image %}
+                                                    <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                         alt="secondary image">
+                                                {% else %}
+                                                    <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                         alt="default image">
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+                                                        {% for actor in movie.categories.all %}
+                                                            <span>{{ actor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i> :
+                                                            {{ movie.duration }}دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+                                                                <a class="play-btn popup-youtube"
+                                                                   href="{{ movie.trailer_url }}"><i
+                                                                        class="fa-solid fa-play"></i>
+                                                                </a>
+                                                                <h5>
+                                                                    <a class="title mt-0"
+                                                                       href="{% url 'series_detail' movie.pk %}"> {{ movie.title }}</a>
+                                                                </h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Popular Horror Movies -->
+
+    {% endcache %}
+{% endblock body %}

@@ -1,0 +1,426 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+    {% load cache %}
+    {% cache 300 movie_list %}
+        <!--=================================
+        Movie Details -->
+        <section class="single-movie-details space-pb bg-holder bg-overlay-dark-99" style="background-image: url(
+                {% if movie.cover_image %}{{ movie.cover_image.url }}{% else %}{% static 'images/bg/03.jpg' %}{% endif %});">
+            <div class="container position-relative">
+                <div class="row g-0">
+                    <div class="movie-details-bg col-12 bg-overlay-dark-4" style="background-image: url(
+                                {% if movie.cover_image %}{{ movie.cover_image.url }}{% else %}{% static 'images/bg/03.jpg' %}{% endif %});">
+                        <div class="row position-relative">
+                            <div class="col-xxl-6 col-xl-7 col-lg-6 col-md-8 col-sm-12 order-md-1 order-2">
+                                <div class="movie-details">
+
+
+                                    <div class="movie-info">
+                                        <h2 class="title">{{ movie.title }}</h2>
+                                        <div class="movies-language">زبان: <a href="#">{{ movie.language }}</a></div>
+                                        <div class="movies-genre">ژانر:
+                                            <a class="tag" href="#">
+                                                {% for actor in movie.categories.all %}
+                                                    <span>{{ actor.name }}{% if not forloop.last %}
+                                                        , {% endif %}</span>
+                                                {% endfor %}
+                                            </a>
+                                        </div>
+                                        <a class="views" href="#"><i class="far fa-eye"></i> {{ movie.views }}بار بازدید</a>
+                                        <a class="rating" href="#"><i class="fa-solid fa-star"></i> {{ movie.rating }}
+                                        </a>
+                                        <div class="d-sm-flex">
+                                            <span class="year">{{ movie.production_year }}</span>
+                                            <a class="time" href="#"><i
+                                                    class="far fa-clock me-2"></i> {{ movie.duration }}دقیقه</a>
+                                            <span class="quality">کیفیت: <a href="#">{{ movie.quality }} </a></span>
+                                        </div>
+                                        <div class="d-sm-flex my-2">
+                                            <a href="javascript:void(0)" class="add-icon me-3"> افزودن به لیست</a>
+                                            <div class="share-box">
+                                                <a href="#"> <i class="fas fa-share-alt"></i> اشتراک</a>
+                                                <ul class="list-unstyled share-box-social">
+                                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <p class="mb-4">  {{ movie.summary }}</p>
+                                        <a class="btn btn-primary popup-youtube" href="{{ movie.download_link }}"><i
+                                                class="fa-solid fa-play"></i>پخش</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-xl-5 col-lg-6  col-md-4 col-sm-12 align-self-center order-md-2 order-1">
+                                <div class="video movie-video-btn mb-4 mb-md-0">
+                                    <a class="video-btn btn-animation popup-youtube" href="{{ movie.trailer_url }}"><i
+                                            class="fa-solid fa-play"></i></a>
+                                    <h6>نمایش تریلر</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4 mt-lg-5">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">بازیگران و خدمه</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 order-lg-2 mb-4 mb-lg-0">
+                        <h6 class="author-title">قالب</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/01.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">آلیس ویلیامز</h6>
+                                        <span class="author-designation">خانم کلمنزا</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/02.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">آرون شارپ</h6>
+                                        <span class="author-designation">فیلیپ تاتاگلیا</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/03.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">هومر ریس</h6>
+                                        <span class="author-designation">لوسی مانچینی</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/04.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">فلیکا ملکه</h6>
+                                        <span class="author-designation">میوه فروش</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/05.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">مایکل بین</h6>
+                                        <span class="author-designation">مهمان عروسی</span>
+                                    </div>
+                                </a>
+                                <a href="#" class="movie-author">
+                                    <div class="author-img">
+                                        <img class="img-fluid" src="images/avatar/06.jpg" alt="">
+                                    </div>
+                                    <div class="author-details">
+                                        <h6 class="author-name">پل فلاویوس</h6>
+                                        <span class="author-designation">النا</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 order-lg-1 mb-4 mb-md-0">
+                        <h6 class="author-title">کارگردان و نویسندگان</h6>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/07.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">آن اسمیت</h6>
+                                <span class="author-designation">دستیار کارگردان</span>
+                            </div>
+                        </a>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/08.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">ملیسا دو</h6>
+                                <span class="author-designation">نویسندگان</span>
+                            </div>
+                        </a>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/09.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">بن آگیلار</h6>
+                                <span class="author-designation">کارگردان</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-6 order-lg-3">
+                        <h6 class="author-title">تهیه کننده</h6>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/10.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">کیم همیلتون</h6>
+                                <span class="author-designation">لوسی مانچینی</span>
+                            </div>
+                        </a>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/11.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">گوئن باس</h6>
+                                <span class="author-designation">فیلیپ تاتاگلیا</span>
+                            </div>
+                        </a>
+                        <a href="#" class="movie-author">
+                            <div class="author-img">
+                                <img class="img-fluid" src="images/avatar/12.jpg" alt="">
+                            </div>
+                            <div class="author-details">
+                                <h6 class="author-name">کندیس مک دونالد</h6>
+                                <span class="author-designation">خانم کلمنزا</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <hr>
+                    </div>
+                </div>
+                <div class="row">
+                        <div class="col-md-12">
+                            <div class="movie-details-tabs tabs">
+                                <ul class="nav nav-tabs nav-pills mb-3" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="pills-description-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-description" type="button" role="tab"
+                                                aria-controls="pills-description" aria-selected="true">درباره فیلم
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-reviews-tab" data-bs-toggle="pill"
+                                                data-bs-target="#pills-reviews" type="button" role="tab"
+                                                aria-controls="pills-reviews" aria-selected="false">نظرات
+                                            ({{ series.comments.count }})
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active" id="pills-description" role="tabpanel"
+                                         aria-labelledby="pills-description-tab" tabindex="0">
+
+                                        <p class="mb-0">{{ random_description }}</p>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="pills-reviews" role="tabpanel"
+                                         aria-labelledby="pills-reviews-tab" tabindex="0">
+                                        <div class="row">
+                                            <div class="col-12">
+
+                                                {% if comments %}
+                                                    {% for comment in comments %}
+                                                        <h4 class="mb-4">{{ series.comments.count }} نظر
+                                                            برای {{ series.title }}</h4>
+                                                        <div class="commentlist">
+                                                        <div class="comment-author">
+                                                            <img class="img-fluid"
+                                                                 src="{% static 'images/avatar/01.jpg' %}" alt="">
+                                                        </div>
+                                                        <div class="comment-content">
+                                                        <div class="reviews">
+                                                            <p class="meta">
+                                                                <strong>{{ comment.user.get_full_name|default:comment.user.email }}</strong>{{ comment.created_at|date:"Y/m/d H:i" }}
+                                                            </p>
+                                                            <div class="rating">
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star"></i>
+                                                                <i class="fas fa-star-half-alt"></i>
+                                                                <i class="far fa-star"></i>
+                                                            </div>
+                                                        </div>
+                                                        <p>{{ comment.content }}</p>
+                                                    {% endfor %}
+                                                {% else %}
+                                                    <p>هنوز نظری ثبت نشده است</p>
+                                                {% endif %}
+                                                </div>
+                                                </div>
+
+
+
+                                                <div class="mt-4 ">
+                                                    <h5>یک بررسی اضافه کنید</h5>
+                                                    <p>آدرس ایمیل شما منتشر نخواهد شد. فیلدهای الزامی مشخص شده اند*</p>
+                                                </div>
+
+                                                <form class="row mt-4 align-items-center" method="post"
+                                                      action="{% url 'movie_detail' movie.pk %}">
+                                                    {% csrf_token %}
+                                                    {{ form.non_field_errors }}
+                                                    <div class="mb-3 col-sm-6">
+                                                        <label class="form-label">نام*</label>
+                                                        <input type="text" name="name" class="form-control"
+                                                               placeholder=""
+                                                               required>{{ form.name.label_tag }} {{ form.name }}
+                                                        {{ form.name.errors }}
+                                                    </div>
+                                                    <div class="mb-3 col-sm-6">
+                                                        <label class="form-label">ایمیل</label>
+                                                        <input type="email" name="email" class="form-control"
+                                                               placeholder=""> {{ form.email.label_tag }} {{ form.email }}
+                                                        {{ form.email.errors }}
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <label class="form-label">نظر شما *</label>
+                                                        <div class="mb-3">
+                                                            <textarea class="form-control" name="content" rows="5"
+                                                                      required></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="form-check mb-3">
+                                                            <input class="form-check-input" type="checkbox" value="yes"
+                                                                   name="save_info" id="flexCheckChecked02">
+                                                            <label class="form-check-label ps-2"
+                                                                   for="flexCheckChecked02">
+                                                                برای دفعه بعد که نظر می دهم نام، ایمیل و وب سایت من را
+                                                                در این مرورگر ذخیره کنید.
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="product-rating">
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="fas fa-star text-warning"></i>
+                                                            <i class="far fa-star"></i>
+                                                            <i class="far fa-star"></i>
+                                                        </div>
+                                                    </div>
+                                                    {{ form.content.label_tag }} {{ form.content }}
+                                                    {{ form.content.errors }}
+                                                    <div class="col-sm-12">
+                                                        <button type="submit" class="btn btn-primary mt-4">ارسال
+                                                        </button>
+                                                    </div>
+                                                </form>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+        <!--=================================
+        Movie Details -->
+
+        <!--=================================
+        Recently Updated -->
+        <section class="bg-secondary space-ptb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">بروزرسانی اخیر</h2>
+                            <a href="movie.html" class="btn-link">ویدئو های بیشتر</a>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+
+                        <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                             data-items="4" data-xl-items="4" data-lg-items="4" data-md-items="3" data-sm-items="2"
+                             data-xs-items="1" data-space="30" data-autoheight="true" data-autoplay="false"
+                             data-loop="false">
+                            {% for movie in latest_movies %}
+                                <div class="item">
+                                    <div class="movies-categories">
+                                        <div class="movies-img">
+
+                                            {% if movie.secondary_image %}
+                                                <img class="img-fluid" src="{{ movie.secondary_image.url }}"
+                                                     alt="secondary image">
+                                            {% else %}
+                                                <img class="img-fluid" src="{% static 'images/movie/01.jpg' %}"
+                                                     alt="default image">
+                                            {% endif %}
+                                            <div class="info-top">
+                                                <a class="tag" href="#"> {% for actor in movie.categories.all %}
+                                                    <span>{{ actor.name }}{% if not forloop.last %}
+                                                        , {% endif %}</span>
+                                                {% endfor %}</a>
+                                                <div class="ms-auto" dir="ltr">
+                                                    <a class="views">{{ movie.views }}</a>
+                                                    <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                    <a href="javascript:void(0)" class="like"></a>
+                                                </div>
+                                            </div>
+                                            <div class="movies-info">
+                                                <div class="content">
+                                                    <a class="time" href="#"><i
+                                                            class="far fa-clock me-2"></i> {{ movie.duration }}دقیقه</a>
+                                                    <div class="info-content">
+                                                        <div class="movies-title">
+                                                            <a class="play-btn popup-youtube"
+                                                               href="{{ movie.trailer_url }}"><i
+                                                                    class="fa-solid fa-play"></i></a>
+                                                            <h5><a class="title mt-0"
+                                                                   href="{% url 'movie_detail' movie.pk %}"> {{ movie.title }}</a>
+                                                            </h5>
+                                                        </div>
+                                                        <div class="share-info">
+                                                            <a href="javascript:void(0)" class="add-icon"></a>
+                                                            <div class="share-box">
+                                                                <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                <ul class="list-unstyled share-box-social">
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-facebook-f"></i></a></li>
+                                                                    <li><a href="#"><i class="fab fa-twitter"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Recently Updated -->
+
+    {% endcache %}
+{% endblock body %}

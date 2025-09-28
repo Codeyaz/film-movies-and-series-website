@@ -1,0 +1,941 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+<!--=================================
+Search -->
+{% block body %}
+
+    {% load cache %}
+    {% cache 300 movie_list %}
+
+
+
+        <!--=================================banner1400*618png
+        banner -->
+        <section class="banner banner-1 position-relative">
+            <div class="shape-01"><img class="img-fluid"
+                                       src={% static "images/banner/home-01/shape-01.png" %} alt="fix"></div>
+            <div class="shape-02"><img class="img-fluid"
+                                       src={% static "images/banner/home-01/shape-02.png" %} alt="fix"></div>
+            <div class="container">
+                <!--=================================banner1400*618png
+                banner -->
+                {% for movie in movies %}
+                    {% if forloop.revcounter == 1 %}
+
+                        <div class="row banner-img"          {% if movie.cover_image %}
+                             style="background-image: url({{ movie.cover_image.url }});"
+                        {% else %}
+                             style="background-color: #ccc;"  {# یا یک تصویر پیش‌فرض بده #}
+                        {% endif %}>>
+
+                    {% endif %}
+                {% endfor %}
+
+
+                {% for movie in movies %}
+                    {% if forloop.revcounter == 1 %}
+                        <div class="col-xxl-6 col-xl-7 col-md-9 order-md-1 order-2">
+                            <div class="movie-details-info movies-info  slider-img">
+                                <h1 class="title">{{ movie.title }}</h1>
+                                <div class="d-flex">
+                                    <span class="year">{{ movie.production_year }} سال</span>
+                                    <span class="time"> {{ movie.duration }} دقیقه</span>
+                                </div>
+                                <div class="features">
+                                    <span class="review">R</span>
+                                    <span class="imdb">
+                                        <img class="img-fluid" src={% static "images/imdb-logo.png" %} alt="#">
+                                        {{ movie.rating }}</span>
+                                    <span class="bookmark save" data-bs-toggle="tooltip" data-bs-placement="top"
+                                          data-bs-title="نشانه گذاری"></span>
+                                    <span class="like" data-bs-toggle="tooltip" data-bs-placement="top"
+                                          data-bs-title={{ movie.likes }}></span>
+                                    <span class="reting" data-bs-toggle="tooltip" data-bs-placement="top"
+                                          data-bs-title={{ movie.rating }}><i class="fa-regular fa-star"></i></span>
+                                </div>
+                                <p>{{ movie.summary }}</p>
+                                <div class="author-info">
+                                    <div class="author-details"><span
+                                            class="author-designation">کارگردان </span><span>{{ movie.director }}</span>
+                                    </div>
+                                    <div class="author-details"><span
+                                            class="author-designation">نویسنده </span><span>{{ movie.writer }}</span>
+                                    </div>
+                                    <div class="author-details">
+                                        <span class="author-designation">بازیگران </span>
+                                        {% for actor in movie.actors.all %}
+                                            <span>{{ actor.name }}{% if not forloop.last %}, {% endif %}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+
+                                <a href=""
+                                   class="btn btn-light"><i
+                                        class="fa-solid fa-circle-plus"></i>اضافه کردن
+                                    به
+                                    لیست</a>
+
+                                <script src="https://vjs.zencdn.net/7.21.1/video.min.js"></script>
+                            </div>
+                        </div>
+
+
+                        <div class="col-xxl-2 col-xl-3 col-md-3 align-self-center order-md-2 order-1 justify-content-start justify-content-md-center d-flex">
+                            <div class="video">
+                                <!-- دکمه بازکننده مودال -->
+                                <button type="button" class="video-btn btn-animation" data-bs-toggle="modal"
+                                        data-bs-target="#trailerModal{{ movie.pk }}">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                            <div class="modal fade" id="trailerModal{{ movie.pk }}" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <video id="videoTrailer{{ movie.pk }}" width="100%" controls autoplay>
+                                                <source src="{{ movie.trailer_url }}"
+                                                        type="video/mp4">
+                                            </video>
+                                        </div>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-10 col-sm-9">
+                        <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="false"
+                             data-items="3" data-xl-items="3" data-lg-items="3" data-md-items="2" data-sm-items="2"
+                             data-xs-items="1" data-space="0" data-autoheight="true" data-autoplay="false"
+                             data-loop="false">
+                            {% for movie in movies %}
+                                <div class="item">
+                                    <div class="movies-categories movies-style-1">
+                                        <div class="movies-img">
+                                            <img class="img-fluid" src={{ movie.cover_image.url }} alt="#">
+                                            <div class="info-top">
+                                                <div class="ms-auto" dir="ltr">
+                                                    <a class="views">{{ movie.views }}</a>
+                                                    <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                    <a href="javascript:void(0)" class="like"></a>
+                                                </div>
+                                            </div>
+                                            <div class="movies-info">
+                                                <div class="content">
+                                                    <h5><a class="title" href="movie-single.html">{{ movie.title }}</a>
+                                                    </h5>
+                                                    <a class="time" href="#"><i
+                                                            class="far fa-clock me-2"></i> {{ movie.duration }}
+                                                        دقیقه</a>
+                                                </div>
+
+
+                                                <div class="video">
+                                                    <!-- دکمه بازکننده مودال -->
+                                                    <button type="button" class="video-btn btn-animation"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#trailerModal{{ movie.pk }}">
+                                                        <i class="fa-solid fa-play"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="modal fade" id="trailerModal{{ movie.pk }}" tabindex="-1"
+                                                     aria-hidden="true">
+                                                    <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <div class="modal-body">
+                                                                <video id="videoTrailer{{ movie.pk }}" width="100%"
+                                                                       controls autoplay>
+                                                                    <source src="{{ movie.trailer_url }}"
+                                                                            type="video/mp4">
+                                                                </video>
+                                                            </div>
+                                                            <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal"
+                                                                    aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-3 align-self-center text-center py-4 py-sm-0">
+                        <a href="movie.html" class="btn btn-link text-dark text-uppercase"> نمایش همه <i
+                                class="fa-solid fa-arrow-left"></i> </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        banner -->
+
+        <!--=================================
+        Trending Movies -->
+        <section class="space-ptb overflow-hidden">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">10 فیلم پرطرفدار</h2>
+                            <a href="movie.html" class="btn-link">فیلم های بیشتر</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="categories-slider">
+                            <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                                 data-items="5" data-xl-items="5" data-lg-items="4" data-md-items="4" data-sm-items="3"
+                                 data-xs-items="2" data-space="24" data-autoheight="true" data-autoplay="false"
+                                 data-loop="false">
+                                {% for movie in popular_movies %}
+                                    <div class="item">
+                                        <div class="movies-categories">
+                                            <div class="movies-img">
+                                                {% if movie.cover_image %}
+                                                    <img class="img-fluid" src="{{ movie.cover_image.url }}"
+                                                         alt="{{ movie.title }}"/>
+                                                {% endif %}
+                                                <div class="info-top">
+                                                    <a class="tag" href="#">
+
+                                                        {% for categor in movie.categories.all %}
+                                                            <span>{{ categor.name }}{% if not forloop.last %}
+                                                                , {% endif %}</span>
+                                                        {% endfor %}
+                                                    </a>
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">{{ movie.views }}</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="film-card" onmouseenter="showTrailer(this)"
+                                                     onmouseleave="hideTrailer(this)">
+                                                    <img class="cover-img" src="{{ movie.cover_image.url }}"
+                                                         alt="کاور فیلم">
+                                                    <video class="trailer-video" src="{{ movie.trailer_url }}" muted
+                                                           loop></video>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <a class="time" href="#"><i
+                                                                class="far fa-clock me-2"></i>{{ movie.duration }}
+                                                            دقیقه</a>
+                                                        <div class="info-content">
+                                                            <div class="movies-title">
+
+
+                                                                <div class="video">
+                                                                    <!-- دکمه بازکننده مودال -->
+                                                                    <button type="button"
+                                                                            class="video-btn btn-animation"
+                                                                            data-bs-toggle="modal"
+                                                                            data-bs-target="#trailerModal{{ movie.pk }}">
+                                                                        <i class="fa-solid fa-play"></i>
+                                                                    </button>
+                                                                </div>
+                                                                <div class="modal fade" id="trailerModal{{ movie.pk }}"
+                                                                     tabindex="-1" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-body">
+                                                                                <video id="videoTrailer{{ movie.pk }}"
+                                                                                       width="100%" controls autoplay>
+                                                                                    <source src="{{ movie.trailer_url }}"
+                                                                                            type="video/mp4">
+                                                                                </video>
+                                                                            </div>
+                                                                            <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"
+                                                                                    aria-label="Close"></button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+                                                                <i class="fa-solid fa-play  play-btn popup-youtube "></i>
+                                                                <h5><a class="title mt-0"
+                                                                       href="movie-single.html">{{ movie.title }}
+                                                                </a></h5>
+                                                            </div>
+                                                            <div class="share-info">
+                                                                <a href="javascript:void(0)" class="add-icon"></a>
+                                                                <div class="share-box">
+                                                                    <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                                    <ul class="list-unstyled share-box-social">
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-facebook-f"></i></a></li>
+                                                                        <li><a href="#"><i
+                                                                                class="fab fa-twitter"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                        </li>
+                                                                        <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Trending Movies -->
+
+        <!--=================================
+        Recommended For You Category -->
+        <section class="space-ptb bg-secondary">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">برای دسته بندی شما توصیه می شود </h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="movies-categories-iteam">
+                            <div class="categories-img">
+                                <img class="img-fluid" src={% static "images/movie/categories/01.jpg" %} alt="#">
+                                <h3 class="title"><a href="movie.html">فیلم ها</a></h3>
+                                <div class="categories-content overlay-new">
+                                    <div class="categories-content-inner">
+                                        <div>
+                                            <div class="icon"><img class="img-fluid"
+                                                                   src={% static "images/svg/animated-film.svg" %} alt="#">
+                                            </div>
+                                            <h3 class="categories-title"><a href="movie.html"> فیلم ها</a></h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Recommended For You Category -->
+
+        <!--=================================
+        Latest Movie Release -->
+        <section class="space-ptb bg-holder bg-overlay-dark-99"
+                 style="background-image: url({% static "images/bg/01.jpg" %});">
+            <div class="container position-relative">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">آخرین اکران فیلم 1400</h2>
+                            <a href="movie.html" class="btn-link">فیلم های بیشتر</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    {% for movie in latest_movies %}
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                            <div class="movies-categories-style-3">
+                                <div class="movie-image">
+
+
+                                    {% if movie.cover_image %}
+                                        <img class="img-fluid" src="{{ movie.cover_image.url }}"
+                                             alt="{{ movie.title }}"/>
+                                    {% endif %}
+
+
+                                </div>
+                                <div class="movie-info-content">
+                                    <h5><a class="title" href="movie-single.html">{{ movie.title }}</a></h5>
+                                    <div class="movie-info">
+                                        <span class="year">{{ movie.production_year }}</span>
+                                        <a class="time" href="#"><i class="far fa-clock me-2"></i>{{ movie.duration }}
+                                            دقیقه</a>
+                                        <div class="info-tag" dir="ltr">
+                                            <a href="javascript:void(0)" class="like"></a><a class="views" href="#"><i
+                                                class="far fa-eye"></i></a><a class="rating" href="#"
+                                                                              style="float:left;">
+                                            {{ movie.rating }} <i class="fa-solid fa-star"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Latest Movie Release -->
+
+        <!--=================================
+        Single Categories -->
+        <section class="single-categories">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="swiper single-slide">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide bg-holder"
+                                     style="background-image: url({% static "images/movie/single-categories/01.jpg" %});">
+                                    <div class="container">
+                                        <div class="row">
+                                            {% for movie in movies %}
+                                                {% if forloop.revcounter == 2 %}
+                                                    <div class="col-xxl-6 col-xl-7 col-md-10 col-sm-10 order-sm-1 order-2">
+                                                        <div class="movie-details">
+                                                            <div class="movie-info">
+                                                                <h2 class="title">{{ movie.title }}</h2>
+                                                                <div class="movies-language">زبان: <a
+                                                                        href="#">  {{ movie.language }}</a></div>
+                                                                <div class="movies-genre">ژانر: <a href="#">
+                                                                    {% for categor in movie.categories.all %}
+                                                                        <span>{{ categor.name }}
+                                                                            {% if not forloop.last %}
+                                                                                , {% endif %}</span>
+                                                                    {% endfor %}
+                                                                </a>
+                                                                </div>
+                                                                <a class="views" href="#"><i
+                                                                        class="far fa-eye"></i>{{ movie.views }}
+                                                                    بازدید</a>
+                                                                <a class="rating" href="#"><i
+                                                                        class="fa-solid fa-star"></i>
+                                                                    {{ movie.rating }}</a>
+                                                                <div class="d-sm-flex">
+                                                                    <span class="year">{{ movie.production_year }}</span>
+                                                                    <a class="time" href="#"><i
+                                                                            class="far fa-clock me-2"></i> {{ movie.duration }}
+                                                                        : دقیقه</a>
+                                                                    <span class="quality">کیفیت: <a
+                                                                            href="#">{{ movie.quality }}</a></span>
+                                                                </div>
+                                                                <div class="d-sm-flex my-2">
+                                                                    <a class="btn btn-link" href="#"><i
+                                                                            class="fa-solid fa-play"></i> الان ببین</a>
+                                                                    <a href="javascript:void(0)" class="add-icon mx-3">
+                                                                        اضافه
+                                                                        کردن به لیست</a>
+                                                                    <div class="share-box">
+                                                                        <a href="#"> <i class="fas fa-share-alt"></i>
+                                                                            اشتراک</a>
+                                                                        <ul class="list-unstyled share-box-social">
+                                                                            <li><a href="#"><i
+                                                                                    class="fab fa-facebook-f"></i></a>
+                                                                            </li>
+                                                                            <li><a href="#"><i
+                                                                                    class="fab fa-twitter"></i></a>
+                                                                            </li>
+                                                                            <li><a href="#"><i
+                                                                                    class="fab fa-linkedin"></i></a>
+                                                                            </li>
+                                                                            <li><a href="#"><i
+                                                                                    class="fab fa-instagram"></i></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                                <p>  {{ movie.summary }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                            {% endfor %}
+                                            <div class="col-xxl-6 ol-xl-5 col-md-2 col-sm-2 align-self-center order-sm-2 order-1">
+                                                <div class="video mb-4 mb-sm-0">
+                                                    <a class="video-btn btn-animation popup-youtube"
+                                                       href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                            class="fa-solid fa-play"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide bg-holder"
+                                     style="background-image: url({% static "images/movie/single-categories/03.jpg" %});">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-xxl-6 col-xl-7 col-md-10 col-sm-10 order-sm-1 order-2">
+                                                <div class="movie-details">
+                                                    <div class="movie-info">
+                                                        <h2 class="title">همه مردان رئیس جمهور</h2>
+                                                        <div class="movies-language">زبان: <a href="#">انگلیسی,</a><a
+                                                                href="#">هندی</a></div>
+                                                        <div class="movies-genre">ژانر: <a href="#">اکشن,</a><a
+                                                                href="#">درام</a></div>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i> 5میلیون
+                                                            بازدید</a>
+                                                        <a class="rating" href="#"><i class="fa-solid fa-star"></i>
+                                                            8.3/10</a>
+                                                        <div class="d-sm-flex">
+                                                            <span class="year">1976</span>
+                                                            <a class="time" href="#"><i class="far fa-clock me-2"></i>2ساعت
+                                                                : 42دقیقه</a>
+                                                            <span class="quality">کیفیت: <a
+                                                                    href="#">720P, HD, 4K</a></span>
+                                                        </div>
+                                                        <div class="d-sm-flex my-2">
+                                                            <a class="btn btn-link" href="#"><i
+                                                                    class="fa-solid fa-play"></i> الان ببین</a>
+                                                            <a href="javascript:void(0)" class="add-icon mx-3"> اضافه
+                                                                کردن به لیست</a>
+                                                            <div class="share-box">
+                                                                <a href="#"> <i class="fas fa-share-alt"></i> اشتراک</a>
+                                                                <ul class="list-unstyled share-box-social">
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-facebook-f"></i></a></li>
+                                                                    <li><a href="#"><i class="fab fa-twitter"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                        <p>باب وودوارد و کارل برنشتاین، خبرنگاران واشنگتن پست، جزئیات
+                                                            رسوایی واترگیت را که منجر به استعفای رئیس جمهور ریچارد
+                                                            نیکسون شد، فاش کردند.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xxl-6 ol-xl-5 col-md-2 col-sm-2 align-self-center order-sm-2 order-1">
+                                                <div class="video mb-4 mb-sm-0">
+                                                    <a class="video-btn btn-animation popup-youtube"
+                                                       href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                            class="fa-solid fa-play"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide bg-holder"
+                                     style="background-image: url{% static "images/movie/single-categories/05.jpg" %};">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-xxl-6 col-xl-7 col-md-10 col-sm-10 order-sm-1 order-2">
+                                                <div class="movie-details">
+                                                    <div class="movie-info">
+                                                        <h2 class="title">فرانکنشتاین جوان</h2>
+                                                        <div class="movies-language">زبان: <a href="#">انگلیسی,</a><a
+                                                                href="#">هندی</a></div>
+                                                        <div class="movies-genre">ژانر: <a href="#">اکشن,</a><a
+                                                                href="#">درام</a></div>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i> 5میلیون
+                                                            بازدید</a>
+                                                        <a class="rating" href="#"><i class="fa-solid fa-star"></i>
+                                                            8.3/10</a>
+                                                        <div class="d-sm-flex">
+                                                            <span class="year">1976</span>
+                                                            <a class="time" href="#"><i class="far fa-clock me-2"></i>2ساعت
+                                                                : 42دقیقه</a>
+                                                            <span class="quality">کیفیت: <a
+                                                                    href="#">720P, HD, 4K</a></span>
+                                                        </div>
+                                                        <div class="d-sm-flex my-2">
+                                                            <a class="btn btn-link" href="#"><i
+                                                                    class="fa-solid fa-play"></i> الان ببین</a>
+                                                            <a href="javascript:void(0)" class="add-icon mx-3"> اضافه
+                                                                کردن به لیست</a>
+                                                            <div class="share-box">
+                                                                <a href="#"> <i class="fas fa-share-alt"></i> اشتراک</a>
+                                                                <ul class="list-unstyled share-box-social">
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-facebook-f"></i></a></li>
+                                                                    <li><a href="#"><i class="fab fa-twitter"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                        <p>یک نوه آمریکایی این دانشمند بدنام که تلاش می کند ثابت کند که
+                                                            پدربزرگش آنقدرها که مردم فکر می کنند دیوانه نبوده است، به
+                                                            ترانسیلوانیا دعوت می شود، جایی که او فرآیندی را کشف می کند
+                                                            که یک جسد مرده را دوباره زنده می کند.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xxl-6 ol-xl-5 col-md-2 col-sm-2 align-self-center order-sm-2 order-1">
+                                                <div class="video mb-4 mb-sm-0">
+                                                    <a class="video-btn btn-animation popup-youtube"
+                                                       href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                            class="fa-solid fa-play"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide bg-holder"
+                                     style="background-image: url({% static "images/movie/single-categories/07.jpg" %});">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-xxl-6 col-xl-7 col-md-10 col-sm-10 order-sm-1 order-2">
+                                                <div class="movie-details">
+                                                    <div class="movie-info">
+                                                        <h2 class="title">تقریبا مشهور</h2>
+                                                        <div class="movies-language">زبان: <a href="#">انگلیسی,</a><a
+                                                                href="#">هندی</a></div>
+                                                        <div class="movies-genre">ژانر: <a href="#">اکشن,</a><a
+                                                                href="#">درام</a></div>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i> 5میلیون
+                                                            بازدید</a>
+                                                        <a class="rating" href="#"><i class="fa-solid fa-star"></i>
+                                                            8.3/10</a>
+                                                        <div class="d-sm-flex">
+                                                            <span class="year">1976</span>
+                                                            <a class="time" href="#"><i class="far fa-clock me-2"></i>2ساعت
+                                                                : 42دقیقه</a>
+                                                            <span class="quality">کیفیت: <a
+                                                                    href="#">720P, HD, 4K</a></span>
+                                                        </div>
+                                                        <div class="d-sm-flex my-2">
+                                                            <a class="btn btn-link" href="#"><i
+                                                                    class="fa-solid fa-play"></i> الان ببین</a>
+                                                            <a href="javascript:void(0)" class="add-icon mx-3"> اضافه
+                                                                کردن به لیست</a>
+                                                            <div class="share-box">
+                                                                <a href="#"> <i class="fas fa-share-alt"></i> اشتراک</a>
+                                                                <ul class="list-unstyled share-box-social">
+                                                                    <li><a href="#"><i
+                                                                            class="fab fa-facebook-f"></i></a></li>
+                                                                    <li><a href="#"><i class="fab fa-twitter"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a>
+                                                                    </li>
+                                                                    <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                        <p>به یک پسر دبیرستانی در اوایل دهه 1970 این فرصت داده می شود که
+                                                            داستانی برای مجله رولینگ استون درباره یک گروه موسیقی راک در
+                                                            حال ظهور بنویسد که در تور کنسرت آنها را همراهی می کند.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xxl-6 ol-xl-5 col-md-2 col-sm-2 align-self-center order-sm-2 order-1">
+                                                <div class="video mb-4 mb-sm-0">
+                                                    <a class="video-btn btn-animation popup-youtube"
+                                                       href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                            class="fa-solid fa-play"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="position-relative">
+                            <div class="swiper single-slide-thumb">
+                                <div class="swiper-wrapper">
+
+                                    <div class="swiper-slide">
+                                        <div class="movies-categories movies-style-2">
+                                            <div class="movies-img">
+                                                <img class="img-fluid"
+                                                     src={% static "images/movie/single-categories/02.jpg" %} alt="#">
+                                                <div class="info-top">
+                                                    <div class="ms-auto" dir="ltr">
+                                                        <a class="views">k 12</a>
+                                                        <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                        <a href="javascript:void(0)" class="like"></a>
+                                                    </div>
+                                                </div>
+                                                <div class="movies-info">
+                                                    <div class="content">
+                                                        <h5><a class="title" href="javascript:void(0)">زین های شعله
+                                                            ور</a></h5>
+                                                        <a class="time" href="#"><i class="far fa-clock me-2"></i>2ساعت
+                                                            : 40دقیقه</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--=================================
+                                    حلقه فقط برای چهار بار و اینکه میتونیم تصویر بزرگ رو از اینا بگیریم و از حلقه استفاده کنیم البته ثابت خواهد بود -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--=================================
+        Single Categories -->
+
+        <!--=================================
+        Web Series -->
+        <section class="space-ptb">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">محبوب ترین سریال های وب</h2>
+                            <a href="web-series.html" class="btn-link">سریال بیشتر</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-4">
+                        <div class="movies-categories-style-2">
+                            <div class="movie-image">
+                                <img class="img-fluid" src={% static "images/movie/01.jpg" %} alt="#">
+                                <div class="info-top" dir="ltr">
+                                    <a class="views">k 12</a>
+                                    <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                    <a href="javascript:void(0)" class="like"></a>
+                                </div>
+                                <div class="movie-info-content">
+                                    <div class="movies-tag"><a href="#">اکشن,</a><a href="#">ماجرا,</a><a
+                                            href="#">کمدی</a></div>
+                                    <a class="time" href="#"><i class="far fa-clock me-2"></i>1ساعت : 00دقیقه</a>
+                                    <h5><a class="title" href="series-single.html">آکادمی چتر</a></h5>
+                                    <p>خانواده ای از قهرمانان کودک سابق، که اکنون از هم جدا شده اند، باید دوباره متحد
+                                        شوند تا به محافظت از جهان ادامه دهند.</p>
+     <i<div id="videoModal" class="modal">
+                                        <div class="modal-content">
+                                            <img class="cover-img" src="{{ fil.cover_image.url }}" alt="کاور فیلم">
+                                            <span class="close">&times;</span>
+                                            <video id="modalVideo"
+                                                   src="https://s6.uupload.ir/filelink/GYgwmf26Klyy_052a1eb707/df_ce1c.mp4"
+                                                   controls
+                                                   muted></video>
+                                        </div>
+                                    </div><i> class="fa-solid fa-play"</i>
+
+                                    <a href="javascript:void(0)" class="add-icon mx-3"> اضافه کردن به لیست</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+            <div class="col-md-10 col-sm-9">
+                <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="false"
+                     data-items="3" data-xl-items="3" data-lg-items="3" data-md-items="2" data-sm-items="2"
+                     data-xs-items="1" data-space="0" data-autoheight="true" data-autoplay="false"
+                     data-loop="false">
+                    {% for fil in movies %}
+                        <div class="item">
+                            <div class="movies-categories movies-style-1">
+                                <div class="movies-img">
+                                    <div id="videoModal" class="modal">
+                                        <div class="modal-content">
+                                            <img class="cover-img" src="{{ fil.cover_image.url }}" alt="کاور فیلم">
+                                            <span class="close">&times;</span>
+                                            <video id="modalVideo"
+                                                   src="https://s6.uupload.ir/filelink/GYgwmf26Klyy_052a1eb707/df_ce1c.mp4"
+                                                   controls
+                                                   muted></video>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+            </div>
+        </section>
+        <!--=================================
+        Web Series -->
+
+        <!--=================================
+        TV Show -->
+        <div class="row">
+            <div class="col-md-10 col-sm-9">
+                <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="false"
+                     data-items="3" data-xl-items="3" data-lg-items="3" data-md-items="2" data-sm-items="2"
+                     data-xs-items="1" data-space="0" data-autoheight="true" data-autoplay="false"
+                     data-loop="false">
+                    {% for fil in movies %}
+                        <div class="item">
+                            <div class="movies-categories movies-style-1">
+                                <div class="movies-img">
+                                    <div id="videoModal" class="modal">
+                                        <div class="modal-content">
+                                            <img class="cover-img" src="{{ fil.cover_image.url }}" alt="کاور فیلم">
+                                            <span class="close">&times;</span>
+                                            <video id="modalVideo"
+                                                   src="https://s6.uupload.ir/filelink/GYgwmf26Klyy_052a1eb707/df_ce1c.mp4"
+                                                   controls
+                                                   muted></video>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <style>
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.6);
+                justify-content: center;
+                align-items: center;
+            }
+
+            .modal-content {
+                background: black;
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .modal video {
+                width: 600px;
+                height: auto;
+            }
+
+        </style>
+        <script>
+            document.querySelectorAll('.film-card img.cover-img').forEach(img => {
+                img.addEventListener('click', function () {
+                    const modal = document.getElementById('videoModal');
+                    const modalVideo = document.getElementById('modalVideo');
+                    // مقدار آدرس ویدیو را از data attribute یا مد نظر خود بگیرید
+                    const videoSrc = this.parentElement.querySelector('video.trailer-video').src;
+                    modalVideo.src = videoSrc;
+                    modal.style.display = 'flex';
+                    modalVideo.play();
+                });
+            });
+
+            document.querySelector('#videoModal .close').addEventListener('click', function () {
+                const modal = document.getElementById('videoModal');
+                const modalVideo = document.getElementById('modalVideo');
+                modalVideo.pause();
+                modalVideo.src = '';
+                modal.style.display = 'none';
+            });
+
+            // برای بستن مودال کلیک بیرون محتوا
+            document.getElementById('videoModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    const modalVideo = document.getElementById('modalVideo');
+                    modalVideo.pause();
+                    modalVideo.src = '';
+                    this.style.display = 'none';
+                }
+            });
+
+        </script>
+        <section class="space-ptb bg-secondary">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title">
+                            <h2 class="title">نمایش تلویزیونی همه زمان ها</h2>
+                            <a href="index.html" class="btn-link">نمایش بیشتر</a>
+                        </div>
+                        <div class="owl-carousel owl-nav-center" data-nav-dots="false" data-nav-arrow="true"
+                             data-items="4" data-xl-items="4" data-lg-items="3" data-md-items="3" data-sm-items="2"
+                             data-xs-items="1" data-space="24" data-autoheight="true" data-autoplay="false"
+                             data-loop="false">
+                            <div class="item">
+                                <div class="movies-categories">
+                                    <div class="movies-img">
+                                        <img class="img-fluid" src={% static "images/movie/26.jpg" %} alt="#">
+                                        <div class="info-top">
+                                            <div class="ms-auto" dir="ltr">
+                                                <a class="views">k 12</a>
+                                                <a class="views" href="#"><i class="far fa-eye"></i></a>
+                                                <a href="javascript:void(0)" class="like"></a>
+                                            </div>
+                                        </div>
+                                        <div class="movies-info">
+                                            <div class="content">
+                                                <a class="time" href="#"><i class="far fa-clock me-2"></i>0ساعت :
+                                                    30دقیقه</a>
+                                                <div class="info-content">
+                                                    <div class="movies-title">
+                                                        <a class="play-btn popup-youtube"
+                                                           href="https://www.youtube.com/watch?v=n_Cn8eFo7u8"><i
+                                                                class="fa-solid fa-play"></i></a>
+                                                        <h5><a class="title mt-0" href="tv-show-single.html">بریکینگ
+                                                            بد</a></h5>
+                                                    </div>
+                                                    <div class="share-info">
+                                                        <a href="javascript:void(0)" class="add-icon"></a>
+                                                        <div class="share-box">
+                                                            <a href="#"> <i class="fas fa-share-alt"></i> </a>
+                                                            <ul class="list-unstyled share-box-social">
+                                                                <li><a href="#"><i class="fab fa-facebook-f"></i></a>
+                                                                </li>
+                                                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                                                <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                                                <li><a href="#"><i class="fab fa-instagram"></i></a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- فرض قالب فیلم -->
+
+
+
+
+        <!--=================================
+        TV Show -->
+    {% endcache %}
+
+
+
+
+
+
+{% endblock body %}
